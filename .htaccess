@@ -5,10 +5,11 @@
 # GitHub Pages ignores this file; it needs none of it.
 #
 # Each page is a folder with an index.html (out/boubhat/index.html), so:
-#   /                       -> 302 to /boubhat/ (Reception Ceremony)
+#   /                       -> 302 to /reception/ (Reception Ceremony)
 #   /boubhat                -> 301 to /boubhat/ (Apache's own folder redirect)
 #   /boubhat/               -> the page
 #   /bie/                   -> the Wedding Ceremony
+#   /reception/             -> the Reception without the story and window photos
 #   /boubhat/index.html     -> 301 to /boubhat/
 #   anything else missing   -> 404.html
 
@@ -28,7 +29,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # The site opens on the Reception. Temporary, so the default can change.
-  RewriteRule ^(index\.html)?$ /boubhat/ [R=302,L]
+  RewriteRule ^(index\.html)?$ /reception/ [R=302,L]
 
   # One address per page: /boubhat/index.html -> /boubhat/
   RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s] [NC]
